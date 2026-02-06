@@ -1,6 +1,8 @@
 At the bottom of the CMakeLists.txt, put:
 
+```
 target_link_libraries(MyGame AfterGL glfw)
+```
 
 MyGame is a placeholder, of course.
 
