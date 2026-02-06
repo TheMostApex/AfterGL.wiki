@@ -6,6 +6,8 @@ MyGame is a placeholder, of course.
 
 Here's an example program:
 
+
+```
 #include <AfterGL.h>
 #include <iostream>
 
@@ -32,7 +34,7 @@ int main() {
     AfterGL::Close();
     return 0;
 }
-
+```
 
 How to compile:
 
