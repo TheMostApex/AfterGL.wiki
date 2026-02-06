@@ -37,8 +37,6 @@ How to compile:
 cmake_minimum_required(VERSION 3.10)
 project(MyEpicGame)
 
-# Find the AfterGL library on the system
 add_executable(MyEpicGame main.cpp)
 
-# Link your game to the AfterGL Compatibility Layer
 target_link_libraries(MyEpicGame AfterGL glfw)
