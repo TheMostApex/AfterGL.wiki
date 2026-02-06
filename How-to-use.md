@@ -38,9 +38,11 @@ int main() {
 
 How to compile:
 
+```
 cmake_minimum_required(VERSION 3.10)
 project(MyEpicGame)
 
 add_executable(MyEpicGame main.cpp)
 
 target_link_libraries(MyEpicGame AfterGL glfw)
+```
