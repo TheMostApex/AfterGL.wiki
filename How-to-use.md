@@ -4,6 +4,7 @@ AfterGL is a zero-configuration 2D engine. It handles batching, shaders, and GPU
 Project Structure
 Organize your files as follows:
 
+```
 AfterGL/include/AfterGL.h
 
 AfterGL/src/AfterGL.cpp
@@ -11,6 +12,7 @@ AfterGL/src/AfterGL.cpp
 AfterGL/src/glad.c
 
 main.cpp
+```
 
 Basic Code Template
 
