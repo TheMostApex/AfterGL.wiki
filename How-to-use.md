@@ -1,4 +1,3 @@
-Getting Started with AfterGL
 AfterGL is a zero-configuration 2D engine. It handles batching, shaders, and GPU communication, allowing you to focus on game logic using pixel coordinates.
 
 Project Structure
