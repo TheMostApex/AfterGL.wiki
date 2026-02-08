@@ -1,4 +1,4 @@
-AfterGL is a zero-configuration 2D engine. It handles batching, shaders, and GPU communication, allowing you to focus on game logic using pixel coordinates.
+AfterGL is a zero-configuration engine. It handles batching, shaders, and GPU communication, allowing you to focus on game logic using pixel coordinates.
 
 Project Structure
 Organize your files as follows:
