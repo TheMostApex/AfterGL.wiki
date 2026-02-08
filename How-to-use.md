@@ -1,50 +1,62 @@
-At the bottom of the CMakeLists.txt, put:
+Getting Started with AfterGL
+AfterGL is a zero-configuration 2D engine. It handles batching, shaders, and GPU communication, allowing you to focus on game logic using pixel coordinates.
+
+Project Structure
+Organize your files as follows:
+
+AfterGL/include/AfterGL.h
+
+AfterGL/src/AfterGL.cpp
+
+AfterGL/src/glad.c
+
+main.cpp
+
+Basic Code Template
 
 ```
-target_link_libraries(MyGame AfterGL glfw)
-```
+C++
 
-MyGame is a placeholder, of course.
-
-Here's an example program:
-
-
-```
-#include <AfterGL.h>
-#include <iostream>
+#include "AfterGL.h"
 
 int main() {
-    // Initialize the layer (Width, Height, Title)
-    if (!AfterGL::Init(1280, 720, "My AfterGL Game")) {
-        std::cerr << "Failed to initialize AfterGL Layer!" << std::endl;
-        return -1;
-    }
+    // Initialize the engine (Width, Height, Title)
+    AfterGL::Init(1280, 720, "AfterGL Engine Test");
 
-    // The Main Game Loop
     while (AfterGL::IsRunning()) {
-        // 1. Clear the screen to the signature AfterGL Purple
-        AfterGL::Clear(0.45f, 0.0f, 0.9f); 
+        // Clear the screen with a dark background
+        AfterGL::Clear(0.1f, 0.05f, 0.2f);
 
-        // 2. Add your game logic/rendering here
-        // (AfterGL is currently in 'Foundation Phase')
+        // Input handling
+        if (AfterGL::IsKeyDown(AGL_KEY_W)) { /* Move Up */ }
 
-        // 3. Swap buffers and poll events
+        // Draw calls use pixel coordinates (X, Y, Width, Height, R, G, B)
+        // (0,0) is the top-left corner
+        AfterGL::DrawQuad(100, 100, 50, 50, 1.0f, 0.5f, 0.0f); 
+
+        // Batch all draw calls and render to the screen
         AfterGL::Render();
     }
 
-    // Cleanup the layer
-    AfterGL::Close();
+    AfterGL::Shutdown();
     return 0;
 }
 ```
 
-How to compile:
+Compiling on Linux
+The engine requires GLFW3, OpenGL, and the dynamic linker library. Use the following command:
 
+Bash
 ```
-cmake_minimum_required(VERSION 3.10)
-project(MyEpicGame)
-
-add_executable(MyEpicGame main.cpp)
-
-target_link_libraries(MyEpicGame AfterGL glfw)
+g++ main.cpp AfterGL/src/AfterGL.cpp AfterGL/src/glad.c -o my_game \
+    -I AfterGL/include \
+    -lglfw -lGL -ldl -lpthread
 ```
+Core Features
+OpenGL 3.3 Core Profile: Uses a modern pipeline without legacy dependencies.
+
+Batch Rendering: Minimizes draw calls by buffering data on the CPU and sending it to the GPU in a single pass.
+
+Pixel Coordinates: Standardizes positioning so that window dimensions map directly to your input values.
+
+Built-in Shaders: Shaders are compiled internally, removing the need for external GLSL files.
